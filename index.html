@@ -1,0 +1,398 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristo 3D - Iluminación Avanzada</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+}
+
+canvas{
+    display:block;
+
+}
+ #titulo{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    z-index:100;
+    pointer-events:none;
+}
+
+#titulo h1{
+    margin:0;
+
+    font-family:Arial, sans-serif;
+    font-size:130px;
+    font-weight:900;
+    letter-spacing:4px;
+
+    background:linear-gradient(
+        to bottom,
+        #ffffff 10%,
+        #dffcff 40%,
+        #7ef6ff 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 10px rgba(0,255,255,.8),
+        0 0 20px rgba(0,255,255,.8),
+        0 0 40px rgba(0,255,255,.8),
+        0 0 80px rgba(0,255,255,.7);
+
+    animation:tituloGlow 3s infinite alternate;
+}
+
+#titulo h2{
+    margin-top:-15px;
+
+    font-family:Arial, sans-serif;
+    font-size:60px;
+    font-weight:900;
+
+    background:linear-gradient(
+        to bottom,
+        #8fffff,
+        #00dfff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff;
+        
+}
+.cocha{
+
+    margin-top:15px;
+
+    font-family:Arial, sans-serif;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    letter-spacing:12px;
+
+    color:#00ffff;
+
+    text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff;
+}
+
+@keyframes tituloGlow{
+
+    from{
+        filter:brightness(1);
+    }
+
+    to{
+        filter:brightness(1.4);
+    }
+
+}
+
+#credito{
+    position:absolute;
+
+    bottom: -435px;
+
+    right: -2px;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:18px 25px;
+
+    background:rgba(0,0,0,.75);
+
+    border:2px solid #00ffff;
+
+    border-radius:20px;
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+
+    z-index:999;
+}
+.cruz{
+
+    font-size:55px;
+
+    color:#00ffff;
+
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+
+.titulo-credito{
+
+    color:#00ffff;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    font-family:Arial,sans-serif;
+
+    text-shadow: 0 0 8px #00ffff;
+}
+
+.autor{
+
+    color:white;
+
+    font-size:15px;
+
+    margin-top:5px;
+
+    font-family:Arial,sans-serif;
+}
+
+.nombre{
+
+    color:#00ffff;
+
+    font: size 10px;;
+
+    font-weight:bold;
+
+    margin-top:5px;
+
+    font-family:Arial,sans-serif;
+
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+</style>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+</head>
+<body>
+<div id="titulo">
+      <div class="esquina sup-izq"></div>
+    <div class="esquina inf-der"></div>
+    <h1>CRISTO</h1>
+    <h2>DE LA CONCORDIA</h2>
+ 
+    <div id="credito">
+
+    <div class="cruz">✝</div>
+
+    <div class="texto">
+
+        <div class="titulo-credito">
+            Cochabamba-Bolivia
+        </div>
+
+    </div>
+
+</div>
+</div>
+<script type="module">
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* Escena */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+/* Cámara */
+const camera = new THREE.PerspectiveCamera(45,window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 5, 12);
+
+/* Renderizador */
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+/* Controles */
+const controls = new OrbitControls(camera,renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0,3,0);
+
+/* ========================= */
+/* ILUMINACIÓN AVANZADA */
+/* ========================= */
+
+/* Luz ambiente */
+const ambientLight = new THREE.AmbientLight(0xffffff,0.1);
+scene.add(ambientLight);
+
+/* Luz Hemisphere */
+const hemiLight = new THREE.HemisphereLight(0x87ceeb,0x444444,0.5);
+scene.add(hemiLight);
+
+/* Luz direccional principal */
+const directionalLight = new THREE.DirectionalLight(0xffffff,3);
+directionalLight.position.set(1,1,1);
+directionalLight.castShadow = true;
+scene.add(directionalLight);
+
+/* Luz celeste giratoria */
+const pointLight = new THREE.PointLight(0x00ffff,25,40);
+pointLight.position.set(0,2,0);
+pointLight.castShadow = true;
+
+scene.add(pointLight);
+
+/* Luz azul */
+const spotLight = new THREE.SpotLight(0x4444ff,60);
+spotLight.position.set(1,4,-1);
+spotLight.angle = Math.PI / 3;
+spotLight.castShadow = true;
+
+scene.add(spotLight);
+
+/* Luz frontal */
+const frontLight = new THREE.PointLight(0xffffff,80,100);
+frontLight.position.set(0,5,8);
+scene.add(frontLight);
+
+/* Reflector superior */
+const spotlightCristo = new THREE.SpotLight(0xffffff, 100);
+spotlightCristo.position.set( 0,15,5);
+spotlightCristo.target.position.set(0, 1, 0)
+spotlightCristo.castShadow = true;
+
+scene.add(spotlightCristo);
+scene.add(spotlightCristo.target);
+
+/* ========================= */
+/* PISO CON MATERIAL LAMBERT */
+/* ========================= */
+
+const floor = new THREE.Mesh( new THREE.PlaneGeometry(10,10 ),
+new THREE.MeshLambertMaterial({ color:0x444444 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+
+scene.add(floor);
+
+/* ========================= */
+/* CARGAR MODELO */
+/* ========================= */
+
+const loader = new GLTFLoader();
+loader.load(
+
+    './cristito.glb',
+
+    function(gltf){
+
+        const model = gltf.scene;
+
+        model.scale.set(  1.5,1.5,1.5);
+
+        model.position.set( 0,0.7,0);
+
+        model.traverse((obj)=>{
+
+            if(obj.isMesh){
+
+                /* MATERIAL PHONG */
+
+                obj.material =
+                new THREE.MeshPhongMaterial({ color:0xffffff,shininess:120});
+
+                obj.castShadow = true;
+                obj.receiveShadow = true;
+            }
+
+        });
+
+        scene.add(model);
+    },
+
+    undefined,
+
+    function(error){
+
+        console.error(
+            "Error cargando GLB:",
+            error
+        );
+
+    }
+
+);
+
+/* ========================= */
+/* ANIMACIÓN */
+/* ========================= */
+
+function animate(){
+
+    requestAnimationFrame( animate);
+    const t = Date.now() * 0.001;
+
+    /* Luz celeste giratoria */
+
+    pointLight.position.x =Math.sin(t) * 4;
+
+    pointLight.position.z =Math.cos(t) * 4;
+
+    /* Efecto reflector */
+
+    spotlightCristo.intensity =80 + Math.sin(t * 2) * 20;
+
+    controls.update();
+
+    renderer.render(
+        scene,
+        camera
+    );
+
+}
+
+animate();
+
+/* Responsive */
+
+window.addEventListener('resize',()=>{
+
+        camera.aspect =
+        window.innerWidth /
+        window.innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(window.innerWidth,window.innerHeight);
+
+    }
+);
+
+</script>
+
+</body>
+</html>
